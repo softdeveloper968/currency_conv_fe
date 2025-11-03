@@ -1,0 +1,14 @@
+/* Smooth transition for colors */
+:host {
+  display: block;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Customize scrollbar for a sleek touch */
+table::-webkit-scrollbar {
+  height: 8px;
+}
+table::-webkit-scrollbar-thumb {
+  background-color: #a78bfa; /* violet-400 */
+  border-radius: 4px;
+}

@@ -1,0 +1,19 @@
+:host {
+  display: block;
+}
+/* 
+.dark mat-toolbar {
+  background-color: #1f2937 !important;
+  color: #f9fafb;
+}
+
+.dark button[mat-button] {
+  color: #e5e7eb;
+}
+
+.dark main {
+  color: #e5e7eb;
+} */
+button.mat-icon-button {
+  transition: color 0.3s ease;
+}
