@@ -1,0 +1,92 @@
+<div class="flex items-center justify-center min-h-[calc(100vh_-_112px)]">
+
+  <mat-card
+    class="w-full max-w-2xl p-5 md:p-10 !rounded-xl !shadow-lg !transition-colors !duration-500 !bg-white dark:!bg-gray-800">
+
+    <!-- Header -->
+    <h1 class="text-2xl md:text-3xl font-extrabold text-center mb-4 md:mb-8 text-black dark:text-white tracking-tight">
+      💱 Currency Converter
+    </h1>
+
+    <!-- Conversion Form -->
+    <form [formGroup]="form" (ngSubmit)="onConvert()" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+      <!-- Amount Field -->
+      <div class="col-span-1 md:col-span-2">
+        <mat-form-field appearance="fill" class="w-full field-style">
+          <mat-label>Amount</mat-label>
+          <input
+            matInput
+            type="number"
+            formControlName="Amount"
+            min="0.01"
+            placeholder="Enter amount" />
+          <mat-error *ngIf="form.get('Amount')?.invalid">
+            Enter a valid amount
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- From Currency -->
+      <mat-form-field appearance="fill" class="w-full field-style">
+        <mat-label>From Currency</mat-label>
+        <mat-select formControlName="FromCurrency">
+          <mat-option *ngFor="let c of currencies" [value]="c.code">
+            {{ c.code }} — {{ c.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- To Currency -->
+      <mat-form-field appearance="fill" class="w-full field-style">
+        <mat-label>To Currency</mat-label>
+        <mat-select formControlName="ToCurrency">
+          <mat-option *ngFor="let c of currencies" [value]="c.code">
+            {{ c.code }} — {{ c.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Convert Button -->
+      <div class="col-span-1 md:col-span-2 flex justify-center mt-2">
+        <button
+          mat-flat-button
+          color="primary"
+          type="submit"
+          [disabled]="form.invalid || loading"
+          class="w-auto !h-12 !min-w-36 !py-3 !px-6 text-lg font-semibold tracking-wide rounded-xl !text-white !bg-blue-500 hover:!bg-blue-600 active:scale-[0.98] transition-all duration-200 flex justify-center items-center gap-2">
+          <span *ngIf="!loading">Convert</span>
+          <mat-spinner *ngIf="loading" diameter="32"></mat-spinner>
+        </button>
+      </div>
+    </form>
+
+    <!-- Error Message -->
+    <div
+      *ngIf="error"
+      class="mt-6 p-4 bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 
+      border border-red-400 rounded-xl text-center shadow-inner animate-pulse">
+      {{ error }}
+    </div>
+
+    <!-- Conversion Result -->
+    <mat-card
+      *ngIf="result"
+      class="mt-7 bg-gradient-to-br from-green-50 to-emerald-100 dark:from-green-900/30 
+      dark:to-emerald-800/20 p-5 rounded-xl shadow-md text-center transform transition-transform 
+      duration-500 hover:-translate-y-1 hover:shadow-2xl">
+      <h2 class="text-xl font-semibold mb-2 text-emerald-700 dark:text-emerald-600">
+        Conversion Result
+      </h2>
+      <p class="text-lg font-medium">
+        {{ form.value.Amount | number:'1.2-2' }} {{ form.value.FromCurrency }} =
+        <strong class="text-2xl text-emerald-600 dark:text-emerald-400">
+          {{ result.ToAmount | number:'1.2-2' }} {{ form.value.ToCurrency }}
+        </strong>
+      </p>
+      <p class="text-sm text-gray-600 dark:text-gray-500 mt-1">
+        Exchange Rate: {{ result.ExchangeRate | number:'1.4-4' }}
+      </p>
+    </mat-card>
+  </mat-card>
+</div>

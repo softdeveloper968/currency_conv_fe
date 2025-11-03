@@ -1,0 +1,49 @@
+<div [class.dark]="dark()" class="transition-colors duration-300">
+  <!-- Toolbar -->
+  <mat-toolbar
+    class="flex justify-between items-center !px-3 py-3 !bg-blue-500 dark:!bg-gray-800 text-white dark:text-gray-100 shadow-md transition-colors duration-300"
+  >
+  <div class="container flex justify-between items-center mx-auto">
+    <!-- Left Section -->
+    <div class="flex items-center gap-2 md:gap-3">
+      <button
+        mat-button
+        routerLink="/convert"
+        routerLinkActive="text-yellow-300"
+        class="!text-white font-semibold hover:text-yellow-300 transition-colors duration-200 !px-4 !py-1 !h-auto"
+      >
+        Convert
+      </button>
+
+      <button
+        mat-button
+        routerLink="/history"
+        routerLinkActive="text-yellow-300"
+        class="!text-white font-semibold hover:text-yellow-300 transition-colors duration-200 !px-4 !py-1 !h-auto"
+      >
+        History
+      </button>
+    </div>
+
+    <!-- Right Section -->
+    <div class="flex items-center gap-3">
+      <!-- Dark/Light Toggle -->
+      <button
+        mat-icon-button
+        (click)="toggleDark()"
+        aria-label="Toggle dark mode"
+        class="hover:bg-indigo-500 dark:hover:bg-gray-700 rounded-full p-2 transition-colors duration-200"
+      >
+        <mat-icon class="!text-white">
+          {{ dark() ? 'light_mode' : 'dark_mode' }}
+        </mat-icon>
+      </button>
+    </div>
+     </div>
+  </mat-toolbar>
+
+  <!-- Main Content -->
+  <main class="p-4 md:p-6 bg-[#eee] dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-[calc(100vh_-_64px)] transition-colors duration-300">
+    <router-outlet></router-outlet>
+  </main>
+</div>
